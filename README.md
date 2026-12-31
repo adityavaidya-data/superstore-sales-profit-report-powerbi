@@ -2,7 +2,7 @@
 
 **Above a 20% discount, 97 of 100 sales lose money.** This project follows 10,192 order lines from 2023 to 2026 to find out why a growing store keeps so little of what it sells, and what would fix it.
 
-### [Interactive story](https://adityavaidya-data.github.io/superstore-sales-profit-report-powerbi/) · [Report (PDF)](report/Superstore_Report.pdf) · [SQL](sql/02_analysis.sql) · [Tableau dashboard](https://github.com/adityavaidya-data/superstore-sales-tableau)
+### [Interactive story](https://adityavaidya-data.github.io/superstore-sales-profit-report-powerbi/) · [Report (PDF)](report/Superstore_Report.pdf) · [Power BI file](powerbi/Superstore_report.pbix) · [SQL](sql/02_analysis.sql) · [Tableau dashboard](https://github.com/adityavaidya-data/superstore-sales-tableau)
 
 [![10,192 sales on a map, profits rising and losses falling](images/01_map.jpg)](https://adityavaidya-data.github.io/superstore-sales-profit-report-powerbi/)
 
@@ -36,14 +36,13 @@ The low number assumes every sale above the limit disappears. The high number as
 
 ## The Power BI report
 
-| Page | What it shows |
-|---|---|
-| **Index** | Buttons to every page |
-| **Sales** | Sales trend, categories, sub-category funnel, state map and top customers |
-| **Profit** | The same views for profit |
-| **Quantity** | The same views for units sold |
+![Sales page of the Superstore report in Power BI](images/powerbi_sales.png)
 
-Every page has filters for order date and region.
+| Profit page | Quantity page |
+|---|---|
+| ![Profit page of the Superstore report in Power BI](images/powerbi_profit.png) | ![Quantity page of the Superstore report in Power BI](images/powerbi_quantity.png) |
+
+Each page has the same layout: totals, a state map, categories, sub-categories and the monthly trend, with slicers for year and region. [Download the file](powerbi/Superstore_report.pbix) and open it in Power BI Desktop.
 
 ## What's in this repository
 
@@ -51,8 +50,9 @@ Every page has filters for order date and region.
 |---|---|
 | [`sql`](sql) | Setup and 14 business questions in MySQL |
 | [`report`](report) | Every question with its query, result and meaning |
+| [`powerbi`](powerbi) | The Power BI report with the data inside |
 | [`docs`](docs) | The interactive story (plain HTML, CSS, JavaScript and WebGL) |
-| [`images`](images) | Charts used on this page |
+| [`images`](images) | Charts and Power BI screenshots used on this page |
 
 ## About the data
 
