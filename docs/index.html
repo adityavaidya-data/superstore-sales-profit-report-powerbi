@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Superstore: where the profit goes</title>
+<meta name="description" content="10,192 sales from a US store, and the discount that turns profit into loss. A data story by Aditya Vaidya.">
+<style>@font-face{font-family:"Schibsted Grotesk";src:url(schibsted-grotesk.woff2) format("woff2");font-weight:400 900;font-display:swap}
+:root{color-scheme:dark;--bg:#061215;--up:#0b1e22;--ink:#f5f8ec;--mut:#96b3b2;--win:#ff7a5c;--good:#5fe8bd;--lose:#45e0b2;--oth:#668c8f;--line:#1c3d42;--mid:#cbdcd6}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}h1,h2{font-weight:900;line-height:1.03;letter-spacing:-.025em;text-wrap:balance}a{color:inherit}
+.w{color:var(--win)}.l{color:#7accff}
+button,select{font:inherit;color:inherit}:focus-visible{outline:3px solid var(--win);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.r{color:var(--win)}.g{color:var(--good)}
+#story{position:relative}
+#stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+#gl{position:absolute;inset:0;width:100%;height:100%}
+#lab{position:absolute;inset:0;pointer-events:none;transition:opacity .35s}
+#lab span{position:absolute;font-size:14px;line-height:1.2;white-space:nowrap;text-shadow:0 0 6px var(--bg),0 0 2px var(--bg),0 0 12px var(--bg)}
+#lab b{font-size:19px;font-weight:800;display:block}#lab .ax{color:var(--mut)}
+#lab i{position:absolute;background:#f5f8ec;opacity:.75;height:1.5px;transform-origin:0 0}
+#load{position:absolute;left:0;right:0;bottom:22px;text-align:center;color:var(--mut);font-size:15px}
+#steps{position:relative;margin-top:-100vh;margin-top:-100svh}
+.step{min-height:135vh;display:flex;align-items:center;padding:0 max(5vw,18px);pointer-events:none}
+.step>div{width:min(390px,34vw);pointer-events:auto}
+.step:first-child{min-height:100vh;min-height:100svh}
+.step:first-child>div{width:min(500px,37vw)}.step h1{font-size:clamp(34px,4.2vw,64px)}.step h2{font-size:clamp(30px,3.3vw,46px)}
+.step p{margin-top:18px;color:var(--mid)}.step .by{color:var(--mut);font-size:15px}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:15px}.key span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--c);margin-right:7px}
+@media(max-width:820px){.step:first-child>div{width:100%}.step{align-items:flex-end;padding-bottom:5vh}.step>div{width:100%;background:#061215e8;border-radius:18px;padding:18px}.step h1{font-size:32px}.step h2{font-size:28px}.step p{margin-top:10px;font-size:16px;line-height:1.45}#lab span{font-size:12px}#lab b{font-size:15px}}
+#lab .hot{color:var(--win)}#lab .so{color:var(--good)}#lab .ctr{text-align:center}#lab strong{font-weight:800}#lab .tag{color:var(--mut)}#lab .tag strong{color:var(--win)}
+#clock{position:absolute;right:max(5vw,18px);top:22px;font-size:clamp(30px,4vw,56px);line-height:1;font-weight:900;letter-spacing:-.03em;font-variant-numeric:tabular-nums;text-align:right;opacity:0;transition:opacity .4s}#clock small{display:block;font-size:17px;font-weight:500;letter-spacing:0;color:var(--mut);margin-top:8px}@media(max-width:820px){#clock{top:10px;font-size:24px}#clock small{font-size:13px;margin-top:2px}}
+.band{padding:clamp(56px,8vw,120px) max(5vw,18px);position:relative;background:var(--bg)}.in{max-width:1180px;margin:auto}
+.band h2{font-size:clamp(32px,4.6vw,60px);max-width:18ch}.lead{margin-top:16px;max-width:60ch;color:var(--mid)}
+#fix{background:var(--lose);color:#04211a}#fix .lead{color:#04211a}
+.fx{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:clamp(28px,5vw,80px);margin-top:44px;align-items:start}
+#fix label{display:block;font-weight:600;font-size:19px}#cap{width:100%;height:44px;margin-top:10px;accent-color:#04211a;cursor:pointer}#capv{font-weight:900;font-size:28px;letter-spacing:-.02em}
+#fix :focus-visible{outline-color:#04211a}
+#pct{font-size:clamp(88px,14vw,190px);font-weight:900;line-height:.85;letter-spacing:-.06em;font-variant-numeric:tabular-nums}
+#say{margin-top:14px;font-size:20px;line-height:1.4;max-width:32ch}
+.m{display:grid;grid-template-columns:86px 1fr 64px;gap:12px;align-items:center;margin-bottom:12px;font-size:18px}.m div{height:38px;border-radius:9px;background:#22a881;position:relative;overflow:hidden}.m i{position:absolute;inset:0 auto 0 0;background:#04211a;transition:width .35s}.m u{position:absolute;top:0;bottom:0;width:3px;background:#fff}.m b{font-variant-numeric:tabular-nums;text-align:right}
+.small{font-size:15px;margin-top:26px;max-width:62ch}
+@media(max-width:760px){.fx{grid-template-columns:minmax(0,1fr)}}
+.cap2{font-weight:600;margin-bottom:16px}.m{grid-template-columns:136px 1fr 70px}@media(max-width:480px){.m{font-size:15px;grid-template-columns:84px 1fr 62px}}
+.adv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px clamp(24px,4vw,60px);margin-top:48px}.adv h3{font-size:24px;line-height:1.15;font-weight:800;margin-top:12px}.adv p{margin-top:8px;color:var(--mid)}
+.two{display:grid;gap:7px}.two div{display:flex;align-items:center;gap:10px;font-weight:800;font-variant-numeric:tabular-nums}.two i{height:26px;border-radius:6px;background:var(--win);width:var(--v)}.two .b i{background:var(--lose)}.two small{font-weight:400;font-size:14px;color:var(--mut);display:block;line-height:1.2}
+.two div{flex-wrap:wrap}.two small{flex-basis:100%}
+@media(max-width:820px){.adv{grid-template-columns:minmax(0,1fr)}}
+#sql .tabs{display:flex;gap:8px;overflow-x:auto;margin-top:36px;padding:4px}#sql .tabs button{flex:none;min-height:44px;padding:0 18px;border-radius:22px;border:1.5px solid var(--line);background:none;cursor:pointer}#sql .tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:600}
+.code{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:28px;margin-top:22px;align-items:start}pre{margin:0;padding:22px;background:#030a0c;border-radius:16px;overflow-x:auto;font:14px/1.6 ui-monospace,Consolas,monospace;color:var(--mid)}.kw{color:#ff9d86}.st{color:#7fe9c8}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}td,th{text-align:right;padding:9px 0 9px 12px;border-bottom:1px solid var(--line);font-size:15px}td:first-child,th:first-child{text-align:left;padding-left:0}th{color:var(--mut);font-weight:400}
+#copy{min-height:44px;padding:0 18px;border:0;border-radius:22px;background:var(--lose);color:#04211a;font-weight:600;cursor:pointer;margin-top:14px}
+.note{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 60px;margin-top:64px;color:var(--mid)}.note h3{color:var(--ink);font-size:20px;margin-bottom:6px}
+footer{padding:48px max(5vw,18px);border-top:1px solid var(--line)}footer .in{display:flex;flex-wrap:wrap;gap:14px 30px;align-items:center;justify-content:space-between}footer a{display:inline-block;padding:10px 0;margin-right:22px}
+@media(max-width:820px){.code,.note{grid-template-columns:minmax(0,1fr)}}
+#pct{font-size:clamp(72px,8vw,116px);line-height:.95}#pct,.m b,table,.two div{font-variant-numeric:normal}.two i{background:var(--lose)}.two .b i{background:var(--win)}
+</style></head><body>
+<main>
+<section id="story"><div id="stage"><canvas id="gl" role="img" aria-label="10,192 sales on a map of the United States, profits rising and losses falling"></canvas><div id="lab"></div><p id="clock" aria-hidden="true"></p><p id="load" role="status">Loading 10,192 sales</p></div>
+<div id="steps">
+<article class="step"><div><h1>Above 20% off, 97 of 100 sales lose money</h1><p>Every light is one product in one order, from a US store between 2023 and 2026. There are 10,192 of them.</p><p class="key"><span style="--c:var(--good)">Sold at a profit</span><span style="--c:var(--win)">Sold at a loss</span></p><p class="by">A data story by Aditya Vaidya. Scroll to follow the sales.</p></div></article>
+<article class="step"><div><h2>Sales are not the problem</h2><p>Each column is one month, and its height is the money that came in. Sales grew from $473K in 2024 to <b>$746K</b> in 2026, up 58%.</p><p>The red part never goes away. Close to one item in five is sold at a loss every year.</p></div></article>
+<article class="step"><div><h2>The discount decides</h2><p>Here are the same sales sorted by discount. At full price nothing loses money. At 20% off, one in seven does.</p><p>From 30% off it is <b class="r">nine in ten</b>. From 45% off it is all of them.</p></div></article>
+<article class="step"><div><h2>A third of the profit is given away</h2><p>Sales with up to 20% off earned <b class="g">$428K</b>. Bigger discounts then lost <b class="r">$136K</b> of it.</p><p>They are only 14% of the items sold.</p></div></article>
+<article class="step"><div><h2>Ten states do almost all of it</h2><p>Red marks a discount above 20%. <b class="r">95%</b> of them were given in ten states, and all ten lose money.</p><p>California and New York sell the most. California never goes above 20%, New York only 28 times, and together they earn $150K.</p></div></article>
+<article class="step"><div><h2>Tables show it best</h2><p>Tables sell $208K and still lose money. Up to 20% off they earn <b class="g">$13K</b>. Above 20% they lose <b class="r">$31K</b>.</p><p>It is the same furniture. Only the discount is different.</p></div></article>
+</div></section>
+<section class="band" id="fix"><div class="in"><h2>What if discounts had a limit?</h2><p class="lead">Pick the highest discount the store allows. All 10,192 sales are worked out again with that limit.</p>
+<div class="fx"><div><label for="cap">Highest discount allowed: <span id="capv"></span><input id="cap" type="range" min="0" max="6" value="2"></label><div aria-live="polite"><p id="pct"></p><p id="say"></p></div></div><div id="modes"></div></div>
+<p class="small">The white line is today. The real result would land between the two numbers: some customers would leave, and some would still buy. That is why I would test the limit in one state first.</p></div></section>
+<section class="band" style="background:var(--up)"><div class="in"><h2>What to do first</h2><div class="adv" id="adv"></div></div></section>
+<section class="band" id="sql"><div class="in"><h2>The SQL behind it</h2><p class="lead">Fourteen questions, answered in MySQL. Four of them are here with their real results.</p><div class="tabs" id="tabs"></div><div class="code"><div><pre id="q" tabindex="0"></pre><button id="copy" type="button">Copy query</button></div><div style="overflow-x:auto"><table id="res"></table></div></div>
+<div class="note"><div><h3>What one light means</h3><p>One line of an order: one product, bought by one customer. The 10,192 lines belong to 5,111 orders.</p></div><div><h3>Sales and profit</h3><p>Sales are the money after the discount. Profit is what is left after the cost of the item, and it can be negative.</p></div><div><h3>About the data</h3><p>Sample Superstore, the practice dataset that comes with Tableau. It is not a real company. Two lines that were in the file twice are counted once.</p></div><div><h3>Tools</h3><p>MySQL for the analysis. Power BI for the sales, profit and quantity report. State borders come from the US Census Bureau.</p></div></div></div></section>
+</main>
+<footer><div class="in"><p><b>Aditya Vaidya</b>, data analyst in Pune</p><p><a href="https://github.com/adityavaidya-data/superstore-sales-profit-report-powerbi">Project on GitHub</a><a href="https://adityavaidya-data.github.io">Portfolio</a><a href="https://www.linkedin.com/in/aaditya1305">LinkedIn</a></p></div></footer>
+<script src="lines.js"></script>
+<script src="app.js"></script>
+</body></html>
