@@ -1,40 +1,67 @@
-# 📊 Superstore Sales, Profit & Quantity Report (Power BI)
+# Superstore Sales and Profit Analysis
 
-A multi-page interactive **Power BI** report on Superstore orders data. It has separate **Sales**, **Profit** and **Quantity** report pages, an **index page with page navigation**, and a **maps and drill-through** page.
+**Above a 20% discount, 97 of 100 sales lose money.** This project follows 10,192 order lines from 2023 to 2026 to find out why a growing store keeps so little of what it sells, and what would fix it.
 
-**Tools:** Power BI · DAX · Power Query
+### [Interactive story](https://adityavaidya-data.github.io/superstore-sales-profit-report-powerbi/) · [Report (PDF)](report/Superstore_Report.pdf) · [SQL](sql/02_analysis.sql) · [Tableau dashboard](https://github.com/adityavaidya-data/superstore-sales-tableau)
 
----
+[![10,192 sales on a map, profits rising and losses falling](images/01_map.jpg)](https://adityavaidya-data.github.io/superstore-sales-profit-report-powerbi/)
 
-## 📊 Report pages
+## What the data says
+
+| Finding | Number |
+|---|---|
+| Sales, 2023 to 2026 | **$2.33M**, up 58% from 2024 to 2026 |
+| Kept as profit | **12.6%**, or $292K |
+| Lines sold at a loss, up to 20% off | **6%** |
+| Lines sold at a loss, more than 20% off | **97%** |
+| Money lost on discounts above 20% | **$136K**, from 14% of the lines |
+| Share of those discounts given in ten states | **95%**, and all ten lose money |
+| Tables, up to 20% off and above | **+$13K** and **-$31K** |
+
+## What to do first
+
+1. **Set a 20% limit on discounts.** On these orders it would have lifted profit from $292K to between $428K and $512K.
+2. **Start in Texas, Ohio, Pennsylvania and Illinois.** They give three in four of the big discounts.
+3. **Price tables and machines again.** Without the big discounts, both earn money.
+
+The low number assumes every sale above the limit disappears. The high number assumes customers still buy at 20% off. The real result would be in between, so I would test the limit in one state first.
+
+## The charts
+
+| | |
+|---|---|
+| ![Sales by month](images/02_sales.jpg) | ![Profit and loss by discount](images/03_discount.jpg) |
+| ![Money earned and lost](images/04_money.jpg) | ![Where big discounts are given](images/05_states.jpg) |
+| ![Tables with small and big discounts](images/06_tables.jpg) | |
+
+## The Power BI report
+
 | Page | What it shows |
 |---|---|
-| **Index** | Landing page with a page navigator to jump to each report |
-| **Sales Report** | Sales, profit and quantity KPI cards · sales trend over time · category-wise sales · sub-category funnel · sales by state map · top customers by sales |
-| **Profit Report** | Profit trend · profit by category and sub-category · profit by state map · top customers by profit |
-| **Quantity Report** | Quantity trend · quantity by category and sub-category · quantity by state map · top customers by quantity |
-| **Maps and Drill-through** | Sales by state on a map · sales by region · quantity share by region, filterable by category |
+| **Index** | Buttons to every page |
+| **Sales** | Sales trend, categories, sub-category funnel, state map and top customers |
+| **Profit** | The same views for profit |
+| **Quantity** | The same views for units sold |
 
-<!-- Add screenshots here once they are exported from Power BI:
-![Sales Report](images/sales-report.png)
-![Profit Report](images/profit-report.png)
-![Quantity Report](images/quantity-report.png)
--->
+Every page has filters for order date and region.
 
-## 🛠️ Features
-- **Navigation buttons and a page navigator** to move between the Sales, Profit and Quantity reports
-- **Slicers** for Order Date and Region on every report page, plus a Category slicer on the maps page
-- **Drill-through** from the map and region views
-- **Filled (shape) maps** of US states for sales, profit and quantity
-- **Funnel charts** ranking sub-categories, and **tables** of top customers
+## What's in this repository
 
-## 💡 Key Insights
-<!-- Add 3–4 findings from the report, e.g. the top category by sales, the most profitable sub-category, the leading state and region, and any loss-making sub-categories. -->
-
-## 📁 Files
-| File | Description |
+| Folder | What it holds |
 |---|---|
-| `Superstore_Sales_Profit_Quantity_Report.pbix` | Interactive report (open in Power BI Desktop) |
+| [`sql`](sql) | Setup and 14 business questions in MySQL |
+| [`report`](report) | Every question with its query, result and meaning |
+| [`docs`](docs) | The interactive story (plain HTML, CSS, JavaScript and WebGL) |
+| [`images`](images) | Charts used on this page |
+
+## About the data
+
+- Sample Superstore, the practice dataset that comes with Tableau. It is not a real company.
+- One **order line** is one product in one order. The 10,192 lines belong to 5,111 orders.
+- Two lines are in the file twice and are counted once here. Power BI counts them twice, so its totals are $380 higher in sales and $24 higher in profit.
+- **Margin** is profit divided by sales.
+- State borders come from the [US Census Bureau](https://www.census.gov/).
 
 ---
-👤 **Aditya Vaidya** · [LinkedIn](https://www.linkedin.com/in/aaditya1305) · [Portfolio](https://adityavaidya-data.github.io)
+
+**Aditya Vaidya**, data analyst in Pune · [Portfolio](https://adityavaidya-data.github.io/) · [LinkedIn](https://www.linkedin.com/in/aaditya1305)
